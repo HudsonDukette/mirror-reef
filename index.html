@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03101f">
+  <meta name="description" content="Mirror Reef is a calm light-beam puzzle. Turn the mirrors, split the light, and light every prism.">
+  <title>Mirror Reef</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Title screen -->
+    <section id="screen-title" class="screen is-active" aria-label="Title screen">
+      <canvas id="title-canvas" aria-hidden="true"></canvas>
+      <div class="title-wrap">
+        <div class="title-top">
+          <p class="kicker">A light puzzle on the seabed</p>
+          <h1 class="logo">Mirror <em>Reef</em></h1>
+          <p class="tagline">Turn the mirrors. Light every prism.</p>
+        </div>
+        <div class="title-bottom">
+          <div class="title-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+            <button id="btn-levels" class="btn" type="button">Levels</button>
+            <button id="btn-help" class="btn btn-ghost" type="button">How to play</button>
+          </div>
+          <p class="title-foot"><span id="title-stars">0</span> of 72 stars found</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level select -->
+    <section id="screen-levels" class="screen" aria-label="Level select">
+      <header class="topbar">
+        <button id="lv-back" class="icon-btn" type="button" aria-label="Back to title">‹</button>
+        <h2 class="topbar-title">Levels</h2>
+        <div class="topbar-stars" id="lv-stars" aria-label="Stars found">0 / 72</div>
+      </header>
+      <div class="lv-wrap">
+        <div id="level-grid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- Game -->
+    <section id="screen-game" class="screen" aria-label="Game">
+      <header class="topbar">
+        <button id="g-back" class="icon-btn" type="button" aria-label="Back to levels">‹</button>
+        <div class="g-title">
+          <span id="g-num" class="g-num">01</span>
+          <span id="g-name" class="g-name">First Light</span>
+        </div>
+        <div class="g-tools">
+          <button id="g-reset" class="icon-btn" type="button" aria-label="Restart level" title="Restart (R)">↺</button>
+          <button id="g-sound" class="icon-btn" type="button" aria-label="Mute sound" title="Sound (M)">♪</button>
+        </div>
+      </header>
+
+      <main id="stage">
+        <canvas id="board" aria-label="Puzzle board. Tap a mirror or splitter to turn it 45 degrees."></canvas>
+      </main>
+
+      <footer class="game-foot">
+        <div class="stat">
+          <span class="stat-label">Moves</span>
+          <b id="g-moves">0</b>
+        </div>
+        <p id="g-hint" class="hint"></p>
+        <div class="stat stat-right">
+          <span class="stat-label">Par</span>
+          <b id="g-par">0</b>
+        </div>
+      </footer>
+
+      <div id="win" class="overlay" hidden>
+        <div class="card win-card" role="dialog" aria-modal="true" aria-labelledby="win-name">
+          <p class="kicker" id="win-kicker">Level clear</p>
+          <h2 id="win-name">First Light</h2>
+          <div id="win-stars" class="stars-big" aria-label="Stars earned"></div>
+          <p id="win-line" class="win-line">2 moves · par 2</p>
+          <p id="win-comment" class="win-comment">Perfect par.</p>
+          <div class="win-actions">
+            <button id="win-replay" class="btn btn-ghost" type="button">Replay</button>
+            <button id="win-levels" class="btn" type="button">Levels</button>
+            <button id="win-next" class="btn btn-primary" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help -->
+    <div id="help" class="overlay" hidden>
+      <div class="card help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <p class="kicker">How to play</p>
+        <h2 id="help-title">Light every prism</h2>
+        <ul class="help-list">
+          <li>Tap a mirror or a splitter to turn it 45°.</li>
+          <li>Light passes through prisms and stops at rocks.</li>
+          <li>A splitter sends the light two ways.</li>
+          <li>A drifting prism moves one step after every tap.</li>
+          <li>Finish in par moves or fewer for 3 stars.</li>
+        </ul>
+        <div class="win-actions">
+          <button id="help-close" class="btn btn-primary" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
