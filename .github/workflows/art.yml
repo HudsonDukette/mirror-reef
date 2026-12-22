@@ -1,0 +1,39 @@
+name: capture-art
+
+# Rebuilds art/ from the real game in a headless browser.
+# Runs only when tools/art-trigger.txt changes, so normal pushes stay quiet.
+on:
+  push:
+    paths:
+      - 'tools/art-trigger.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and Chromium
+        run: |
+          npm init -y
+          npm i playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Run the headless test and capture art
+        run: SHOTS=1 node tools/test-game.js
+      - name: Commit art
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add art
+          if git diff --cached --quiet; then
+            echo "art is already up to date"
+          else
+            git commit -m "Add cover and screenshots from the headless browser run"
+            git push
+          fi
