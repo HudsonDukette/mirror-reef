@@ -1,6 +1,7 @@
 name: capture-art
 
-# Rebuilds art/ from the real game in a headless browser.
+# Rebuilds art/ from the real game in a headless browser, builds mirror-reef.zip
+# and publishes it as the v1.0.0 release asset.
 # Runs only when tools/art-trigger.txt changes, so normal pushes stay quiet.
 on:
   push:
@@ -37,3 +38,30 @@ jobs:
             git commit -m "Add cover and screenshots from the headless browser run"
             git push
           fi
+      - name: Build mirror-reef.zip
+        run: |
+          rm -rf /tmp/zipstage
+          mkdir -p /tmp/zipstage/css /tmp/zipstage/js
+          cp index.html /tmp/zipstage/
+          cp css/style.css /tmp/zipstage/css/
+          cp js/engine.js js/levels.js js/game.js /tmp/zipstage/js/
+          cp tools/zip-README.txt /tmp/zipstage/README.txt
+          rm -f mirror-reef.zip
+          (cd /tmp/zipstage && zip -r -X "$GITHUB_WORKSPACE/mirror-reef.zip" index.html css js README.txt)
+          unzip -l mirror-reef.zip
+      - name: Commit the zip
+        run: |
+          git pull --rebase
+          git add mirror-reef.zip
+          if git diff --cached --quiet; then
+            echo "zip is already up to date"
+          else
+            git commit -m "Build mirror-reef.zip"
+            git push
+          fi
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --target main --title "Mirror Reef v1.0.0" --notes "First release. Download mirror-reef.zip, unzip it, and open index.html. Works offline, no install."
+          gh release upload v1.0.0 mirror-reef.zip --clobber
