@@ -11,8 +11,8 @@ jobs:
       - name: Apply patch, rebuild zip, push
         run: |
           set -euo pipefail
-          git apply --whitespace=nowarn .github/sync.patch
-          rm -f .github/sync.patch .github/workflows/sync.yml
+          git apply --whitespace=nowarn .github/sync.patch.b64
+          rm -f .github/sync.patch.b64 .github/workflows/sync.yml
           python3 - <<'PY'
           import zipfile
           def build(out, items):
