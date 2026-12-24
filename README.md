@@ -1,8 +1,8 @@
 # Mirror Reef
 
-A calm light-beam puzzle for the browser. Tap the glass tiles, turn the cyan beam, and light every prism on the seabed.
+A calm light-beam puzzle for the browser. Tap the glass tiles, turn the cyan beam, and light every prism on the seabed. Version 1.2.
 
-24 hand-made levels. Works with mouse and touch. One small set of files. No build step, no libraries, no network calls. It runs offline from a folder.
+26 hand-made levels. Works with mouse and touch. One small set of files. No build step, no libraries, no network calls. It runs offline from a folder.
 
 ![Mirror Reef cover](art/cover.png)
 
@@ -64,6 +64,8 @@ One slip costs four taps (a full 360° turn), so par + 4 is the "one mistake" li
 | 22 | Deep Blue | A fountain of split light |
 | 23 | Night Current | Timing and turns |
 | 24 | Mirror Reef | Finale: two drifting prisms, seven prisms total |
+| 25 | Rockfall Reef | Level 24 with three rocks in the lanes |
+| 26 | Cross Seas | Two emitters on one board |
 
 Par values run from 2 to 10. Every level is checked by a breadth-first solver (`tools/solve.js`), so every par is the true minimum.
 
@@ -73,7 +75,7 @@ Par values run from 2 to 10. Every level is checked by a breadth-first solver (`
 index.html          one page: title, level select, game, win and help overlays
 css/style.css       deep navy and cyan styling, phone-first layout
 js/engine.js        rules: mirror math, beam simulation, solver (no DOM)
-js/levels.js        the 24 levels as small text grids
+js/levels.js        the 26 levels as small text grids
 js/game.js          screen flow, canvas art, Web Audio sound, input, save data
 art/                cover.png (630x500), screenshot-1..5.png (1280x720), extras
 tools/solve.js      checks every level and its par: node tools/solve.js
@@ -90,13 +92,13 @@ mirror-reef.zip     the download: index.html, css/, js/, README.txt
 ## Dev tools
 
 ```bash
-node tools/solve.js              # verify all 24 levels, print par and counts
+node tools/solve.js              # verify all 26 levels, print par and counts
 node tools/solve.js 17 --moves   # print level 17, its par and one solution
 NODE_PATH=/path/to/node_modules node tools/test-game.js         # headless test
 NODE_PATH=/path/to/node_modules SHOTS=1 node tools/test-game.js # test + refresh art/
 ```
 
-`tools/test-game.js` opens `index.html` from disk (`file://`), plays all 24 levels with real mouse clicks, checks the win screen, stars, reset, mute, save data, and a phone-size run with touch taps. It fails on any console error or network request.
+`tools/test-game.js` opens `index.html` from disk (`file://`), plays all 26 levels with real mouse clicks, checks the win screen, stars, reset, mute, save data, and a phone-size run with touch taps. It fails on any console error or network request.
 
 ## License
 

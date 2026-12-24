@@ -1,4 +1,4 @@
-/* Headless test for Mirror Reef. Opens index.html from disk (file://), plays all 24
+/* Headless test for Mirror Reef. Opens index.html from disk (file://), plays all 26
    levels with real mouse clicks, checks for console errors, and writes screenshots.
    Needs Playwright:  NODE_PATH=/path/to/node_modules node tools/test-game.js
    Optional env: SHOTS=1 writes art/screenshots, BASE_URL=file:///... to use another copy. */
@@ -74,18 +74,18 @@ async function clickTile(page, tileIndex, touch) {
   await page.click('#help-close');
   check(!(await page.locator('#help').isVisible()), 'help dialog closes');
 
-  /* Levels screen: 24 buttons, 23 locked. */
+  /* Levels screen: 26 buttons, 25 locked. */
   await page.click('#btn-levels');
   await wait(150);
-  check(await page.locator('#level-grid .lv').count() === 24, 'level select has 24 levels');
-  check(await page.locator('#level-grid .lv.is-locked').count() === 23, '23 levels locked at start');
+  check(await page.locator('#level-grid .lv').count() === 26, 'level select has 26 levels');
+  check(await page.locator('#level-grid .lv.is-locked').count() === 25, '25 levels locked at start');
   await page.click('#lv-back');
   await wait(150);
 
-  /* Play all 24 levels through the real UI. */
+  /* Play all 26 levels through the real UI. */
   await page.click('#btn-play');
   await wait(350);
-  const screenshotLevels = { 6: 'screenshot-1', 12: 'screenshot-2', 13: 'screenshot-3', 19: 'screenshot-4', 24: 'screenshot-5' };
+  const screenshotLevels = { 6: 'screenshot-1', 12: 'screenshot-2', 13: 'screenshot-3', 19: 'screenshot-4', 26: 'screenshot-5' };
   for (let i = 0; i < levels.length; i++) {
     const lv = levels[i];
     let st = await state(page);
@@ -107,11 +107,11 @@ async function clickTile(page, tileIndex, touch) {
     st = await state(page);
     const starsText = await page.locator('#win-stars').getAttribute('aria-label');
     check(st.won && st.moves === moves.length && st.lit === st.prisms, 'L' + String(lv.id).padStart(2, '0') + ' ' + lv.name + ': cleared in ' + st.moves + ' moves (par ' + st.par + '), ' + starsText);
-    if (lv.id === 24) {
+    if (lv.id === 26) {
       const kicker = await page.locator('#win-kicker').textContent();
       const line = await page.locator('#win-line').textContent();
       check(kicker === 'Reef complete', 'final win screen kicker', kicker);
-      check(/72 of 72 stars/.test(line), 'final win screen totals', line);
+      check(/78 of 78 stars/.test(line), 'final win screen totals', line);
       check((await page.locator('#win-next').textContent()) === 'Title', 'final button goes to title');
       if (SHOTS) await page.screenshot({ path: path.join(root, 'art/win-final.png') });
     } else if (lv.id === 12) {
@@ -123,9 +123,9 @@ async function clickTile(page, tileIndex, touch) {
 
   let st = await state(page);
   check(st.screen === 'title', 'final button returns to title', st.screen);
-  check(await page.locator('#title-stars').textContent() === '72', 'title shows 72 of 72 stars');
+  check(await page.locator('#title-stars').textContent() === '78', 'title shows 78 of 78 stars');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mirror-reef-v1')));
-  check(saved && saved.unlocked === 24 && Object.keys(saved.stars).length === 24, 'progress saved to localStorage');
+  check(saved && saved.unlocked === 26 && Object.keys(saved.stars).length === 26, 'progress saved to localStorage');
 
   /* Level select after the run. */
   await page.click('#btn-levels');

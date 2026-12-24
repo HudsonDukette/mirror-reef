@@ -1,6 +1,6 @@
 MIRROR REEF
 ===========
-A calm light-beam puzzle. 24 hand-made levels.
+A calm light-beam puzzle. 26 hand-made levels. Version 1.2.
 
 HOW TO PLAY
 1. Unzip this folder anywhere on your computer or phone.

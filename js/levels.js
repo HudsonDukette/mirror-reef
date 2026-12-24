@@ -1,4 +1,4 @@
-/* Mirror Reef - 24 hand-made levels.
+/* Mirror Reef - 26 hand-made levels.
    Tiles: . empty  # rock  - \ | / mirror  S splitter(\)  T splitter(/)  ^ > v < emitter  P prism
    A mover path lists empty cells the drifting prism visits, one step after every tap.
    par = fewest taps. tools/solve.js checks every level and its par. */
@@ -242,6 +242,29 @@
         '........',
         '>.\\.....'
       ],
-      movers: [[[4,6],[4,5],[5,5],[5,6]],[[4,4],[4,3],[5,3],[5,4]]] }
+      movers: [[[4,6],[4,5],[5,5],[5,6]],[[4,4],[4,3],[5,3],[5,4]]] },
+    { id: 25, name: 'Rockfall Reef', par: 8, hint: 'Three rocks fell on the reef. Same prisms, less room.',
+      grid: [
+        '........',
+        '.P/.....',
+        '........',
+        '..P.....',
+        '#.S....P',
+        '..P...#.',
+        '..S...P.',
+        '#.......',
+        '>.\\.....'
+      ],
+      movers: [[[4,6],[4,5],[5,5],[5,6]],[[4,4],[4,3],[5,3],[5,4]]] },
+    { id: 26, name: 'Cross Seas', par: 7, hint: 'Two emitters. Light every prism.',
+      grid: [
+        '..P.v..P',
+        '..-.....',
+        '........',
+        '>.S....S',
+        '....-..P',
+        '........',
+        '....../.'
+      ] }
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
