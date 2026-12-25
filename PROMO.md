@@ -6,12 +6,12 @@ Short answer: post the itch page link, not the zip, so people land on your page.
 
 `https://hudson-dukette.itch.io/mirror-reef` (your itch page URL)
 
-One-line pitch: *"A calm light-beam puzzle. Turn the mirrors, split the light, light every prism. 24 levels, free, works offline in your browser."*
+One-line pitch: *"A calm light-beam puzzle. Turn the mirrors, split the light, light every prism. 26 levels, free, works offline in your browser."*
 
 ## Best first posts
 
 1. **Your own itch page.** Write the devlog post (`DEVLOG.md`) and add the cover and screenshots. Tag the game: Puzzle, Relaxing, Short, Grid-based, Logic, browser, HTML5.
-2. **Reddit: r/WebGames.** The main home for free browser games. Title example: `[Puzzle] Mirror Reef - turn mirrors and split light, 24 levels, free, works offline`. Follow the subreddit rules: use the right tag, put the link in the post, do not spam other subs with the same link the same day.
+2. **Reddit: r/WebGames.** The main home for free browser games. Title example: `[Puzzle] Mirror Reef - turn mirrors and split light, 26 levels, free, works offline`. Follow the subreddit rules: use the right tag, put the link in the post, do not spam other subs with the same link the same day.
 3. **Reddit: r/puzzlegames and r/playmygame.** Smaller, friendly to puzzle makers. r/playmygame asks for a short description and wants you to give feedback to others too.
 4. **Hacker News: Show HN.** Title: `Show HN: Mirror Reef - a light-beam puzzle in one offline HTML file`. Good fit because it is tiny, hand-made and has no dependencies. Post once, in the morning US Eastern time, and reply to the questions.
 5. **TIGSource forums, devlog thread.** Free devlog thread for small games. Post the cover, the idea, and a few screenshots. Good place for slow feedback.
@@ -24,7 +24,7 @@ One-line pitch: *"A calm light-beam puzzle. Turn the mirrors, split the light, l
 
 - One line: what the game is.
 - One or two screenshots. `art/cover.png` or `art/screenshot-1.png` work well.
-- One fact: "24 levels", "no install, works offline", or "plays on your phone".
+- One fact: "26 levels", "no install, works offline", or "plays on your phone".
 - The itch link. Always the page, not the raw zip.
 
 ## Tips

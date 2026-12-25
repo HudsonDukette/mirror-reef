@@ -1,6 +1,6 @@
 # Mirror Reef
 
-A calm light-beam puzzle for the browser. Tap the glass tiles, turn the cyan beam, and light every prism on the seabed. Version 1.2.
+A calm light-beam puzzle for the browser. Tap the glass tiles, turn the cyan beam, and light every prism on the seabed. Version 1.3.
 
 26 hand-made levels. Works with mouse and touch. One small set of files. No build step, no libraries, no network calls. It runs offline from a folder.
 
@@ -27,7 +27,7 @@ A calm light-beam puzzle for the browser. Tap the glass tiles, turn the cyan bea
 | 2 | Par + 1 to par + 4 |
 | 1 | More than par + 4 |
 
-One slip costs four taps (a full 360° turn), so par + 4 is the "one mistake" line. Your best stars per level are saved in the browser (`localStorage`, key `mirror-reef-v1`).
+One slip costs four taps (a full 360° turn), so par + 4 is the "one mistake" line. Your best stars and best moves per level are saved in the browser (`localStorage`, key `mirror-reef-v1`).
 
 ### Controls
 

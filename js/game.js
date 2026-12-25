@@ -14,13 +14,14 @@
   /* ------------------------------------------------------------------ save */
 
   var SAVE_KEY = 'mirror-reef-v1';
-  var save = { stars: {}, unlocked: 1, muted: false };
+  var save = { stars: {}, best: {}, unlocked: 1, muted: false };
   try {
     var raw = localStorage.getItem(SAVE_KEY);
     if (raw) {
       var data = JSON.parse(raw);
       if (data && typeof data === 'object') {
         save.stars = data.stars && typeof data.stars === 'object' ? data.stars : {};
+        save.best = data.best && typeof data.best === 'object' ? data.best : {};
         save.unlocked = clamp(data.unlocked | 0, 1, levels.length);
         save.muted = !!data.muted;
       }
@@ -636,7 +637,7 @@
       oris: lv.rot.map(function (t) { return t.ori; }),
       tiles: lv.rot.map(function (t) { return { angle: t.ori * Math.PI / 4, target: t.ori * Math.PI / 4 }; }),
       movers: lv.movers.map(function (m) { return { x: m.path[0].x, y: m.path[0].y, tx: m.path[0].x, ty: m.path[0].y }; }),
-      phase: 0, moves: 0, res: null, bursts: [], won: false, done: false, hover: -1, beamA: 0, stars: 0, winTimer: 0
+      phase: 0, moves: 0, res: null, bursts: [], won: false, done: false, hover: -1, beamA: 0, stars: 0, winTimer: 0, newBest: false
     };
     game.res = E.simulate(lv, game.oris, 0);
     $('g-num').textContent = pad2(lv.id);
@@ -691,6 +692,9 @@
     var stars = g.moves <= lv.par ? 3 : g.moves <= lv.par + 4 ? 2 : 1;
     g.stars = stars;
     if (stars > (save.stars[id] || 0)) save.stars[id] = stars;
+    var prevBest = save.best[id];
+    g.newBest = !(prevBest > 0) || g.moves < prevBest;
+    if (g.newBest) save.best[id] = g.moves;
     if (save.unlocked < Math.min(levels.length, id + 1)) save.unlocked = Math.min(levels.length, id + 1);
     persist();
     g.winTimer = setTimeout(function () {
@@ -713,10 +717,12 @@
     }
     $('win-kicker').textContent = last ? 'Reef complete' : 'Level ' + pad2(lv.id) + ' clear';
     $('win-name').textContent = lv.name;
+    var bestMoves = save.best[lv.id] || g.moves;
+    var bestText = ' · best ' + bestMoves + (bestMoves === 1 ? ' move' : ' moves');
     $('win-line').textContent = last
-      ? g.moves + ' moves · par ' + lv.par + ' · ' + totalStars() + ' of ' + levels.length * 3 + ' stars'
-      : g.moves + (g.moves === 1 ? ' move' : ' moves') + ' · par ' + lv.par;
-    $('win-comment').textContent = stars === 3 ? 'Perfect par.' : stars === 2 ? 'So close. Par is ' + lv.par + '.' : 'Cleared. Par is ' + lv.par + '.';
+      ? g.moves + ' moves · par ' + lv.par + ' · ' + totalStars() + ' of ' + levels.length * 3 + ' stars' + bestText
+      : g.moves + (g.moves === 1 ? ' move' : ' moves') + ' · par ' + lv.par + bestText;
+    $('win-comment').textContent = (stars === 3 ? 'Perfect par.' : stars === 2 ? 'So close. Par is ' + lv.par + '.' : 'Cleared. Par is ' + lv.par + '.') + (g.newBest && save.stars[lv.id] ? ' New best.' : '');
     $('win-next').textContent = last ? 'Title' : 'Next';
     box.setAttribute('aria-label', stars + ' of 3 stars');
     $('win').hidden = false;
@@ -736,6 +742,7 @@
     g.bursts = [];
     g.done = false;
     g.won = false;
+    g.newBest = false;
     g.beamA = 0.3;
     g.res = E.simulate(lv, g.oris, 0);
     $('win').hidden = true;
@@ -757,7 +764,10 @@
       b.type = 'button';
       b.className = 'lv' + (locked ? ' is-locked' : '') + (stars === 3 ? ' is-perfect' : '');
       b.disabled = locked;
-      b.setAttribute('aria-label', 'Level ' + lv.id + ', ' + lv.name + (locked ? ', locked' : ', ' + stars + ' of 3 stars'));
+      var bestMoves = save.best[lv.id];
+      var bestLabel = bestMoves > 0 ? ', best ' + bestMoves + (bestMoves === 1 ? ' move' : ' moves') : '';
+      b.setAttribute('aria-label', 'Level ' + lv.id + ', ' + lv.name + (locked ? ', locked' : ', ' + stars + ' of 3 stars' + bestLabel));
+      if (bestMoves > 0) b.title = 'Best ' + bestMoves + (bestMoves === 1 ? ' move' : ' moves');
       var num = document.createElement('span');
       num.className = 'lv-num';
       num.textContent = pad2(lv.id);
@@ -956,7 +966,8 @@
         prisms: game ? game.lv.prismCount : 0,
         cell: view.cell, ox: view.ox, oy: view.oy, cw: view.w, ch: view.h,
         muted: save.muted, unlocked: save.unlocked,
-        stars: JSON.parse(JSON.stringify(save.stars))
+        stars: JSON.parse(JSON.stringify(save.stars)),
+        best: JSON.parse(JSON.stringify(save.best))
       };
     }
   };

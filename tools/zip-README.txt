@@ -1,6 +1,6 @@
 MIRROR REEF
 ===========
-A calm light-beam puzzle. 26 hand-made levels. Version 1.2.
+A calm light-beam puzzle. 26 hand-made levels. Version 1.3.
 
 HOW TO PLAY
 1. Unzip this folder anywhere on your computer or phone.
@@ -9,6 +9,6 @@ HOW TO PLAY
 4. Light every prism to clear the level. Beat par for 3 stars.
 
 No install, no server, no account, no internet needed. Sound is on by default;
-the music-note button in the top right mutes it. Your stars are saved in the browser.
+the music-note button in the top right mutes it. Your stars and best moves are saved in the browser.
 
 Made by Hudson Dukette - hudson-dukette.itch.io

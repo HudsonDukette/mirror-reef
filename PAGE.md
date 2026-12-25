@@ -4,9 +4,9 @@ A small light puzzle for your browser. Free download. Works offline.
 
 You get one cyan light on a dark seabed and a grid of glass tiles. Tap a mirror and it turns 45°. Bend the beam into every glowing prism to clear the level.
 
-- **24 hand-made levels.** Each one is short and has one idea.
+- **26 hand-made levels.** Each one is short and has one idea.
 - Later levels add **splitters**, **rocks** that block the light, and **drifting prisms** that move after every tap.
-- **Moves used and par** on every level. Clear a level in par moves for **3 stars**.
+- **Moves used and par** on every level. Clear a level in par moves for **3 stars**. Your best move count for each level is saved in the browser.
 - **Simple sound** made in the browser. Mute button in the corner.
 - **Mouse or touch.** Fits a phone screen without scrolling.
 
